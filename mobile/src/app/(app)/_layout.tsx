@@ -1,5 +1,5 @@
 import { Stack } from "expo-router";
-import { useTheme } from "../../components/theme";
+import { fonts, useTheme } from "../../components/theme";
 import { L } from "../../i18n";
 
 /** Всё, что доступно после входа: вкладки и экраны, которые открываются поверх них. */
@@ -9,8 +9,9 @@ export default function AppLayout() {
     <Stack
       screenOptions={{
         headerTintColor: theme.accent,
-        headerStyle: { backgroundColor: theme.card },
-        headerTitleStyle: { color: theme.text },
+        headerStyle: { backgroundColor: theme.groupedBackground },
+        headerShadowVisible: false,
+        headerTitleStyle: { color: theme.text, fontFamily: fonts.serif, fontSize: 18 },
         contentStyle: { backgroundColor: theme.groupedBackground },
         headerBackButtonDisplayMode: "minimal",
       }}

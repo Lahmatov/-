@@ -15,7 +15,7 @@ import {
 } from "../../../api/models";
 import { useAPI } from "../../../auth/AuthContext";
 import { BookCover } from "../../../components/BookCover";
-import { useTheme } from "../../../components/theme";
+import { useTheme, fonts } from "../../../components/theme";
 import { Body, Button, Caption, LabelRow, Loaded, Row, Screen, Section, type IconName } from "../../../components/ui";
 import { apiBaseURL } from "../../../config";
 import { useActionSheet } from "../../../features/books/ActionSheet";
@@ -265,7 +265,7 @@ function Header({ details }: { details: BookDetails }) {
   );
   return (
     <View style={styles.header}>
-      <BookCover url={book.coverUrl} title={book.title} width={100} />
+      <BookCover url={book.coverUrl} title={book.title} author={book.author} width={110} />
       <View style={styles.headerText}>
         <Text style={[styles.title, { color: theme.text }]} accessibilityRole="header">
           {book.title}
@@ -338,11 +338,11 @@ const styles = StyleSheet.create({
   headerButtons: { flexDirection: "row", alignItems: "center", gap: 18 },
   header: { flexDirection: "row", alignItems: "flex-start", gap: 16, paddingVertical: 4 },
   headerText: { flex: 1, gap: 6 },
-  title: { fontSize: 22, fontWeight: "700" },
+  title: { fontSize: 24, lineHeight: 30, fontFamily: fonts.serifBold },
   author: { fontSize: 16 },
   meta: { fontSize: 14 },
   stats: { flexDirection: "row", gap: 20, marginTop: 4 },
-  statValue: { fontSize: 20, fontWeight: "700" },
+  statValue: { fontSize: 20, fontFamily: fonts.serifBold },
   chips: { gap: 8, alignItems: "center" },
   statusLabel: { flexDirection: "row", alignItems: "center", gap: 8 },
   statusText: { fontSize: 16 },

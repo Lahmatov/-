@@ -6,7 +6,7 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, useWindo
 import type { ShelfItem } from "../../api/models";
 import { useAPI } from "../../auth/AuthContext";
 import { Button, Empty, ErrorView, Loading } from "../../components/ui";
-import { useTheme, type Theme } from "../../components/theme";
+import { useTheme, type Theme, fonts } from "../../components/theme";
 import { bookcaseSections, booksPerShelf, bookSeed, pagesRead } from "../../features/bookcase/layout";
 import { useReloadOnFocus } from "../../features/books/useReloadOnFocus";
 import { L, plural } from "../../i18n";
@@ -138,7 +138,7 @@ function ShelfBook({ item, width, theme, onPress }: { item: ShelfItem; width: nu
 
 const styles = StyleSheet.create({
   summary: { fontSize: 15, paddingHorizontal: SIDE + 4 },
-  year: { fontSize: 20, fontWeight: "700", paddingHorizontal: SIDE + 4 },
+  year: { fontSize: 22, fontFamily: fonts.serifBold, paddingHorizontal: SIDE + 4 },
   case: { marginHorizontal: SIDE, borderRadius: 6, borderWidth: 2, paddingHorizontal: 6, paddingTop: 10 },
   books: { flexDirection: "row", alignItems: "flex-end", paddingHorizontal: 2 },
   plank: { height: 10, borderBottomWidth: 4, borderRadius: 2, marginBottom: 12, marginHorizontal: -6 },

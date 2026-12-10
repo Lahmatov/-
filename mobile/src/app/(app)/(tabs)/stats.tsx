@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-
 import type { YearStats } from "../../../api/models";
 import { useAPI } from "../../../auth/AuthContext";
 import { ProgressBar } from "../../../components/ProgressBar";
-import { useTheme } from "../../../components/theme";
+import { useTheme, fonts } from "../../../components/theme";
 import { Body, Button, Caption, Headline, LabelRow, Loaded, Row, Screen, Section } from "../../../components/ui";
 import { MonthChart } from "../../../features/stats/MonthChart";
 import { formatAverage, parseGoal, statsSummary } from "../../../features/stats/statsLogic";
@@ -173,8 +173,8 @@ const styles = StyleSheet.create({
   years: { paddingHorizontal: 16, gap: 8 },
   chip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 16 },
   counter: { flexDirection: "row", alignItems: "baseline", gap: 4 },
-  big: { fontSize: 44, fontWeight: "900" },
-  goal: { fontSize: 28, fontWeight: "700" },
+  big: { fontSize: 52, lineHeight: 58, fontFamily: fonts.serifBold },
+  goal: { fontSize: 28, fontFamily: fonts.serif },
   input: { fontSize: 17, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8 },
   buttons: { flexDirection: "row", gap: 16, alignItems: "center" },
 });

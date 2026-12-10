@@ -6,7 +6,7 @@ import type { ChallengeDetails } from "../../../api/models";
 import { useAPI } from "../../../auth/AuthContext";
 import { ProgressBar } from "../../../components/ProgressBar";
 import { Body, Button, Loaded, Row, Screen, Section, type IconName } from "../../../components/ui";
-import { useTheme } from "../../../components/theme";
+import { useTheme, fonts } from "../../../components/theme";
 import { booksCount, challengeInviteText, challengeSummary } from "../../../features/challenges/challengeText";
 import { HeaderIconButton } from "../../../features/challenges/CommunityControls";
 import { L } from "../../../i18n";
@@ -172,7 +172,7 @@ function ChallengeContent({ c, state }: { c: ChallengeDetails; state: LoadState<
 const styles = StyleSheet.create({
   headerButtons: { flexDirection: "row", alignItems: "center", gap: 12 },
   header: { gap: 8, paddingVertical: 4 },
-  title: { fontSize: 22, fontWeight: "700" },
+  title: { fontSize: 24, lineHeight: 30, fontFamily: fonts.serifBold },
   phase: { flexDirection: "row", alignItems: "center", gap: 6 },
   caption: { fontSize: 12 },
   progress: { flexDirection: "row", alignItems: "center", gap: 16 },

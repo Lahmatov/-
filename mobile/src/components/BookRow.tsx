@@ -5,7 +5,7 @@ import { bookSubtitle, entryProgress, type Book, type ShelfEntry } from "../api/
 import { L } from "../i18n";
 import { BookCover } from "./BookCover";
 import { ProgressBar } from "./ProgressBar";
-import { useTheme } from "./theme";
+import { type, useTheme } from "./theme";
 
 export function BookRow({ book, entry, trailing }: { book: Book; entry?: ShelfEntry | null; trailing?: string }) {
   const theme = useTheme();
@@ -13,7 +13,7 @@ export function BookRow({ book, entry, trailing }: { book: Book; entry?: ShelfEn
   const dates = entry ? entryDates(entry) : null;
   return (
     <View style={styles.row}>
-      <BookCover url={book.coverUrl} title={book.title} />
+      <BookCover url={book.coverUrl} title={book.title} width={52} />
       <View style={styles.text}>
         <Text style={[styles.title, { color: theme.text }]} numberOfLines={2}>
           {book.title}
@@ -48,10 +48,10 @@ function entryDates(entry: ShelfEntry): string | null {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", gap: 12, paddingVertical: 2, alignItems: "center" },
+  row: { flexDirection: "row", gap: 14, paddingVertical: 4, alignItems: "center" },
   text: { flex: 1, gap: 3 },
-  title: { fontSize: 16, fontWeight: "600" },
-  subtitle: { fontSize: 14 },
+  title: type.bookTitle,
+  subtitle: type.footnote,
   caption: { fontSize: 12 },
   rating: { flexDirection: "row", alignItems: "center", gap: 3 },
 });

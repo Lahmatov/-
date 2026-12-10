@@ -2,7 +2,7 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import type { Wrapped } from "../../../api/models";
 import { useAPI } from "../../../auth/AuthContext";
-import { useTheme } from "../../../components/theme";
+import { useTheme, fonts } from "../../../components/theme";
 import { Button, Loaded } from "../../../components/ui";
 import { wrappedBooksLabel, wrappedFacts, wrappedShareText } from "../../../features/stats/statsLogic";
 import { L } from "../../../i18n";
@@ -70,8 +70,8 @@ const styles = StyleSheet.create({
   content: { padding: 16, gap: 20 },
   card: { aspectRatio: 4 / 5, borderRadius: 24, padding: 24, gap: 14, overflow: "hidden" },
   kicker: { fontSize: 12, fontWeight: "700", letterSpacing: 3 },
-  count: { fontSize: 88, fontWeight: "900", lineHeight: 96 },
-  countLabel: { fontSize: 20, fontWeight: "700" },
+  count: { fontSize: 96, fontFamily: fonts.serifBold, lineHeight: 108 },
+  countLabel: { fontSize: 22, fontFamily: fonts.serif },
   factLabel: { fontSize: 11, opacity: 0.7 },
   factValue: { fontSize: 17, fontWeight: "600" },
   footer: { fontSize: 12, opacity: 0.7 },

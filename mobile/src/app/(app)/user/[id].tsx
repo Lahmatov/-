@@ -6,7 +6,7 @@ import type { UserProfile } from "../../../api/models";
 import { useAPI } from "../../../auth/AuthContext";
 import { BookRow } from "../../../components/BookRow";
 import { Button, Caption, Empty, Loading, Row, Screen, Section } from "../../../components/ui";
-import { useTheme } from "../../../components/theme";
+import { useTheme, fonts } from "../../../components/theme";
 import { ListSummaryRow } from "../../../features/lists/ListSummaryRow";
 import { HeaderButton } from "../../../features/social/HeaderButton";
 import { shareLink } from "../../../features/social/share";
@@ -167,8 +167,8 @@ function countsText(counts: UserProfile["counts"]): string {
 const styles = StyleSheet.create({
   header: { flexDirection: "row", alignItems: "center", gap: 16 },
   avatar: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },
-  initial: { fontSize: 28, fontWeight: "700" },
-  name: { fontSize: 22, fontWeight: "700" },
+  initial: { fontSize: 28, fontFamily: fonts.serifBold },
+  name: { fontSize: 24, fontFamily: fonts.serifBold },
   counts: { fontSize: 15 },
   recentRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   rating: { flexDirection: "row", alignItems: "center", gap: 3 },

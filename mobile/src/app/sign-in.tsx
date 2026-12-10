@@ -7,7 +7,7 @@ import { errorMessage } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import { googleIdToken, googleSignInAvailable } from "../auth/google";
 import { Button, Segmented } from "../components/ui";
-import { useTheme } from "../components/theme";
+import { useTheme, fonts } from "../components/theme";
 import { L } from "../i18n";
 
 type Mode = "login" | "register";
@@ -173,7 +173,7 @@ export default function SignInScreen() {
 const styles = StyleSheet.create({
   content: { padding: 16, gap: 16 },
   header: { alignItems: "center", gap: 8, paddingTop: 40 },
-  title: { fontSize: 32, fontWeight: "700" },
+  title: { fontSize: 34, lineHeight: 40, fontFamily: fonts.serifBold },
   subtitle: { fontSize: 16, textAlign: "center" },
   or: { fontSize: 13, textAlign: "center" },
   input: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16 },

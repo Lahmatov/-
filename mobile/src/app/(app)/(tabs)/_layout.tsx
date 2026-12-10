@@ -5,7 +5,7 @@ import { AppState, View } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { useAuth } from "../../../auth/AuthContext";
 import { OfflineBanner } from "../../../components/OfflineBanner";
-import { useTheme } from "../../../components/theme";
+import { fonts, useTheme } from "../../../components/theme";
 import { L } from "../../../i18n";
 import { enablePush } from "../../../lib/push";
 
@@ -37,14 +37,18 @@ export default function TabsLayout() {
     ({ color, size }: { color: import("react-native").ColorValue; size: number }) => <Ionicons name={name} color={color as string} size={size} />;
 
   return (
-    <View style={{ flex: 1, backgroundColor: theme.card }}>
+    <View style={{ flex: 1, backgroundColor: theme.groupedBackground }}>
       <Tabs
         screenOptions={{
           tabBarActiveTintColor: theme.accent,
           headerTintColor: theme.accent,
-          headerStyle: { backgroundColor: theme.card },
-          headerTitleStyle: { color: theme.text },
-          tabBarStyle: { backgroundColor: theme.card },
+          headerStyle: { backgroundColor: theme.groupedBackground },
+          headerShadowVisible: false,
+          headerTitleStyle: { color: theme.text, fontFamily: fonts.serifBold, fontSize: 24 },
+          headerTitleAlign: "left",
+          tabBarStyle: { backgroundColor: theme.card, borderTopColor: theme.separator },
+          tabBarInactiveTintColor: theme.secondaryText,
+          tabBarLabelStyle: { fontSize: 11, fontWeight: "600", letterSpacing: 0.2 },
           header: undefined,
         }}
         screenLayout={({ children }) => (

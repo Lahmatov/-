@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
 import type { Quote } from "../../api/models";
-import { useTheme } from "../../components/theme";
+import { type, useTheme } from "../../components/theme";
 import { L } from "../../i18n";
 
 /** Цитата: текст, заметка, автор или книга, страница, замок у личной. */
@@ -32,7 +32,7 @@ export function QuoteRow({ quote, showBook = false }: { quote: Quote; showBook?:
 
 const styles = StyleSheet.create({
   box: { gap: 6, paddingVertical: 2 },
-  text: { fontSize: 16, fontStyle: "italic" },
+  text: type.quote,
   note: { fontSize: 15 },
   meta: { flexDirection: "row", alignItems: "center", gap: 6 },
   caption: { fontSize: 12 },
