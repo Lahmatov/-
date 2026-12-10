@@ -6,7 +6,7 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, useWindo
 import type { ShelfItem } from "../../api/models";
 import { useAPI } from "../../auth/AuthContext";
 import { Button, Empty, ErrorView, Loading } from "../../components/ui";
-import { useTheme, type Theme, fonts } from "../../components/theme";
+import { useTheme, type Theme, fonts, coverColor } from "../../components/theme";
 import { bookcaseSections, booksPerShelf, bookSeed, pagesRead } from "../../features/bookcase/layout";
 import { useReloadOnFocus } from "../../features/books/useReloadOnFocus";
 import { L, plural } from "../../i18n";
@@ -16,8 +16,6 @@ import { routes } from "../../lib/routes";
 const SIDE = 16;
 const GAP = 6;
 const MAX_HEIGHT = 96;
-/** Цвета корешков книг без обложки. */
-const SPINES = ["#8C2F39", "#2F5D62", "#3D405B", "#6D597A", "#5B8E7D", "#9C6644", "#264653", "#7F5539"];
 
 /** Виртуальная полка: прочитанные книги стоят на деревянных полках по годам. */
 export default function BookcaseScreen() {
@@ -77,7 +75,7 @@ export default function BookcaseScreen() {
               <View key={String(section.year)} style={{ gap: 8 }}>
                 <Text style={[styles.year, { color: theme.text }]} accessibilityRole="header">
                   {section.year ?? L("Без даты")}
-                  <Text style={{ color: theme.secondaryText, fontWeight: "400" }}>
+                  <Text style={{ color: theme.secondaryText, fontFamily: fonts.serifRegular, fontSize: 17 }}>
                     {"  "}
                     {section.count} {plural(section.count, "книга", "книги", "книг")}
                   </Text>
@@ -116,15 +114,17 @@ function ShelfBook({ item, width, theme, onPress }: { item: ShelfItem; width: nu
       <View
         style={[
           styles.book,
-          { width, height, backgroundColor: showCover ? theme.placeholder : SPINES[Math.floor(seed * SPINES.length)] },
+          { width, height, backgroundColor: showCover ? theme.placeholder : coverColor(theme, item.book.title) },
         ]}
       >
         {showCover ? (
           <Image source={{ uri: item.book.coverUrl! }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="disk" onError={() => setFailed(true)} />
         ) : (
-          <Text style={styles.spineTitle} numberOfLines={6}>
-            {item.book.title}
-          </Text>
+          <View style={styles.spineFrame}>
+            <Text style={styles.spineTitle} numberOfLines={6}>
+              {item.book.title}
+            </Text>
+          </View>
         )}
         {rating != null && rating >= 9 && (
           <View style={[styles.star, { backgroundColor: theme.star }]}>
@@ -154,6 +154,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 1, height: 1 },
     elevation: 2,
   },
-  spineTitle: { color: "#FFFFFF", fontSize: 9, fontWeight: "600", textAlign: "center", padding: 3 },
+  spineFrame: { position: "absolute", top: 4, left: 4, right: 4, bottom: 4, borderWidth: 1, borderColor: "rgba(255,240,215,0.4)", borderRadius: 2, alignItems: "center", justifyContent: "center" },
+  spineTitle: { color: "#FBF1E1", fontSize: 8.5, lineHeight: 11.5, fontFamily: fonts.serif, textAlign: "center", paddingHorizontal: 1 },
   star: { position: "absolute", top: 3, right: 3, width: 14, height: 14, borderRadius: 7, alignItems: "center", justifyContent: "center" },
 });
