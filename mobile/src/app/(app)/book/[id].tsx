@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { Alert, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { seg } from "../../../api/client";
 import { formatDay } from "../../../api/dates";
 import {
@@ -17,11 +17,12 @@ import { useAPI } from "../../../auth/AuthContext";
 import { BookCover } from "../../../components/BookCover";
 import { useTheme, fonts } from "../../../components/theme";
 import { Body, Button, Caption, LabelRow, Loaded, Row, Screen, Section, type IconName } from "../../../components/ui";
-import { apiBaseURL } from "../../../config";
 import { useActionSheet } from "../../../features/books/ActionSheet";
 import { entryAfterStatus } from "../../../features/books/calendar";
 import { Chip } from "../../../features/books/Chip";
+import { NoteEditor } from "../../../features/books/NoteEditor";
 import { ProgressEditor } from "../../../features/books/ProgressEditor";
+import { shareBook } from "../../../features/books/shareBook";
 import { ReviewRow } from "../../../features/books/ReviewRow";
 import { useRefresh } from "../../../features/books/useRefresh";
 import { useReloadOnFocus } from "../../../features/books/useReloadOnFocus";
@@ -113,10 +114,7 @@ export default function BookScreen() {
   }
 
   function share(details: BookDetails) {
-    const url = `${apiBaseURL().replace(/\/+$/, "")}/books/${seg(details.book.id)}`;
-    void Share.share(Platform.OS === "ios" ? { url, title: details.book.title } : { message: url, title: details.book.title }).catch(
-      () => undefined,
-    );
+    shareBook(details.book, details.myEntry);
   }
 
   function openMenu(details: BookDetails) {
@@ -212,6 +210,11 @@ export default function BookScreen() {
                   ))}
                 </View>
               </Row>
+              {d.myEntry && (
+                <Row>
+                  <NoteEditor bookId={d.book.id} note={d.myEntry.note} onSaved={(note) => state.setData((cur) => (cur && cur.myEntry ? { ...cur, myEntry: { ...cur.myEntry, note } } : cur))} />
+                </Row>
+              )}
               {d.myEntry && (d.myEntry.status === "READING" || d.myEntry.status === "PAUSED") && (
                 <Row>
                   <ProgressEditor

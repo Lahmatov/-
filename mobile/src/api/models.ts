@@ -130,6 +130,10 @@ export type ShelfEntry = {
   isPublic: boolean;
   currentPage: number | null;
   totalPages: number | null;
+  /** Личная заметка о книге (видна только мне); undefined — старый сервер. */
+  note?: string | null;
+  /** Место на виртуальной полке при своей расстановке; null — по дате прочтения. */
+  shelfPosition?: number | null;
   updatedAt: string;
 };
 

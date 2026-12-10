@@ -123,6 +123,8 @@ PER_SUBJECT=2000 npm run import:openlibrary -- fantasy science_fiction
 | POST | `/auth/forgot-password` | `{email}` — письмо со ссылкой сброса (ответ всегда 200) |
 | POST | `/auth/resend-verification` | повторно отправить письмо подтверждения |
 | PUT | `/shelf/:bookId/progress` | `{currentPage, totalPages?}` |
+| PUT | `/shelf/:bookId/note` | `{note}` — личная заметка о книге (видна только владельцу); `null` стирает |
+| PUT | `/shelf-order` | `{bookIds}` — своя расстановка виртуальной полки; `[]` возвращает порядок по дате |
 | GET | `/authors/:name`, `/genres/:slug`, `/top`, `/recommendations` | обзор каталога |
 | GET | `/feed`, `/users/:id`, `/notifications` | лента, профиль, уведомления |
 | POST / DELETE | `/reviews/:entryId/like` | лайк отзыва |

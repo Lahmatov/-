@@ -62,3 +62,79 @@ export function bookSeed(id: string): number {
   }
   return ((h >>> 0) % 1000) / 1000;
 }
+
+// Корешки и своя расстановка
+
+export type Spine = { width: number; height: number };
+
+/** Размер корешка: толщина — по числу страниц (если известно), высота слегка разная у каждой книги. */
+export function spineSize(item: ShelfItem): Spine {
+  const seed = bookSeed(item.book.id);
+  const pages = item.entry.totalPages ?? item.book.pageCount ?? null;
+  const width = pages ? Math.max(22, Math.min(42, Math.round(18 + pages / 40))) : Math.round(24 + seed * 12);
+  const height = Math.round(112 + bookSeed(item.book.id + "h") * 26);
+  return { width, height };
+}
+
+/** Раскладывает книги по полкам слева направо, пока помещаются по ширине. */
+export function packShelves(items: ShelfItem[], rowWidth: number, gap: number): ShelfItem[][] {
+  const rows: ShelfItem[][] = [];
+  let row: ShelfItem[] = [];
+  let used = 0;
+  for (const item of items) {
+    const w = spineSize(item).width;
+    if (row.length > 0 && used + gap + w > rowWidth) {
+      rows.push(row);
+      row = [];
+      used = 0;
+    }
+    used += (row.length > 0 ? gap : 0) + w;
+    row.push(item);
+  }
+  if (row.length > 0) rows.push(row);
+  return rows;
+}
+
+export function hasCustomOrder(items: ShelfItem[]): boolean {
+  return items.some((i) => i.entry.status === "READ" && i.entry.shelfPosition != null);
+}
+
+/** Прочитанные книги в своей расстановке: сначала с местом (по возрастанию), затем остальные — свежие первыми. */
+export function customOrder(items: ShelfItem[]): ShelfItem[] {
+  const read = items.filter((i) => i.entry.status === "READ");
+  const time = (i: ShelfItem) => finishedTime(i) ?? Date.parse(i.entry.updatedAt);
+  return [...read].sort((a, b) => {
+    const pa = a.entry.shelfPosition ?? null;
+    const pb = b.entry.shelfPosition ?? null;
+    if (pa != null && pb != null) return pa - pb;
+    if (pa != null) return -1;
+    if (pb != null) return 1;
+    return time(b) - time(a);
+  });
+}
+
+/** Переставляет книгу id на место перед книгой beforeId (или в конец, если beforeId = null). */
+export function moveBefore(order: string[], id: string, beforeId: string | null): string[] {
+  if (id === beforeId) return order;
+  const rest = order.filter((x) => x !== id);
+  const index = beforeId == null ? rest.length : rest.indexOf(beforeId);
+  if (index < 0) return order;
+  return [...rest.slice(0, index), id, ...rest.slice(index)];
+}
+
+/** Тряска телефона: несколько резких рывков подряд. Чистая логика — данные акселерометра подаются снаружи. */
+export function createShakeDetector(onShake: () => void, options: { threshold?: number; hits?: number; windowMs?: number; cooldownMs?: number } = {}) {
+  const { threshold = 1.9, hits = 3, windowMs = 900, cooldownMs = 2500 } = options;
+  let times: number[] = [];
+  let lastShake = -Infinity;
+  return (a: { x: number; y: number; z: number }, now: number = Date.now()) => {
+    const g = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+    if (g < threshold || now - lastShake < cooldownMs) return;
+    times = [...times.filter((t) => now - t < windowMs), now];
+    if (times.length >= hits) {
+      times = [];
+      lastShake = now;
+      onShake();
+    }
+  };
+}

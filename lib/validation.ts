@@ -86,6 +86,14 @@ export const progressSchema = z.object({
   totalPages: z.number().int().min(1).max(20000).nullish(),
 });
 
+export const noteSchema = z.object({
+  note: z.string().trim().max(5000, "Слишком длинная заметка").nullable(),
+});
+
+export const shelfOrderSchema = z.object({
+  bookIds: z.array(z.string().min(1).max(64)).max(5000),
+});
+
 export const commentSchema = z.object({
   text: z.string().trim().min(1, "Пустой комментарий").max(2000, "Слишком длинный комментарий"),
 });

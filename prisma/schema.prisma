@@ -130,6 +130,10 @@ model ShelfEntry {
   currentPage  Int? // прогресс чтения
   totalPages   Int? // страниц в издании читателя, если отличается от книги
   review       String?
+  // Личная заметка о книге: видна только владельцу, никогда не отдаётся другим.
+  note         String?
+  // Место на виртуальной полке (0 — первая слева); null — стоит по дате прочтения.
+  shelfPosition Int?
   isPublic     Boolean   @default(true)
   // Отзыв скрыт модератором после жалобы: оценка остаётся, текст не показывается другим.
   reviewHidden Boolean   @default(false)

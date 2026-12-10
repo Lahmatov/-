@@ -162,3 +162,28 @@ export function progressOf(entry: { currentPage: number | null; totalPages: numb
   if (!total || entry.currentPage === null) return null;
   return Math.min(1, entry.currentPage / total);
 }
+
+/** Личная заметка о книге на полке; пустая строка или null стирает её. */
+export async function setNote(userId: string, bookId: string, note: string | null) {
+  const existing = await db.shelfEntry.findUnique({ where: { userId_bookId: { userId, bookId } } });
+  if (!existing) return { error: "Книги нет на полке" } as const;
+  // updatedAt не трогаем: заметка не должна поднимать книгу в списках и ленте.
+  await db.$executeRaw`UPDATE "ShelfEntry" SET "note" = ${note || null} WHERE "id" = ${existing.id}`;
+  return { entry: { ...existing, note: note || null } } as const;
+}
+
+/**
+ * Своя расстановка виртуальной полки: книги из bookIds получают места 0..n-1 по порядку,
+ * остальные возвращаются к порядку по дате. Пустой список сбрасывает расстановку.
+ * Чужие и повторяющиеся id пропускаются.
+ */
+export async function setShelfOrder(userId: string, bookIds: string[]) {
+  const unique = [...new Set(bookIds)];
+  await db.$transaction(async (tx) => {
+    await tx.$executeRaw`UPDATE "ShelfEntry" SET "shelfPosition" = NULL WHERE "userId" = ${userId} AND "shelfPosition" IS NOT NULL`;
+    for (let i = 0; i < unique.length; i++) {
+      await tx.$executeRaw`UPDATE "ShelfEntry" SET "shelfPosition" = ${i} WHERE "userId" = ${userId} AND "bookId" = ${unique[i]}`;
+    }
+  });
+  return { count: unique.length } as const;
+}

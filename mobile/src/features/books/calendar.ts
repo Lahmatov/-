@@ -65,6 +65,8 @@ export function entryAfterStatus(old: ShelfEntry | null, status: ReadingStatus, 
     isPublic: old?.isPublic ?? true,
     currentPage: old?.currentPage ?? null,
     totalPages: old?.totalPages ?? null,
+    note: old?.note ?? null,
+    shelfPosition: old?.shelfPosition ?? null,
     updatedAt: now.toISOString(),
   };
 }

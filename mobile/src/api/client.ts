@@ -146,6 +146,15 @@ export class APIClient {
     return (await this.sendQueueable<{ entry: M.ShelfEntry }>("PUT", `shelf/${seg(bookId)}/progress`, body)).entry;
   }
 
+  /** Личная заметка о книге; null стирает. Работает и без сети (через очередь). */
+  async setNote(note: string | null, bookId: string): Promise<M.ShelfEntry> {
+    return (await this.sendQueueable<{ entry: M.ShelfEntry }>("PUT", `shelf/${seg(bookId)}/note`, { note })).entry;
+  }
+  /** Своя расстановка виртуальной полки (id книг слева направо); пустой список — порядок по дате. */
+  async setShelfOrder(bookIds: string[]): Promise<void> {
+    await this.sendQueueable<OK>("PUT", "shelf-order", { bookIds });
+  }
+
   // Обзор
 
   author(name: string) {

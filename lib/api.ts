@@ -88,6 +88,8 @@ export const entryJSON = (e: ShelfEntry) => ({
   isPublic: e.isPublic,
   currentPage: e.currentPage,
   totalPages: e.totalPages,
+  note: e.note,
+  shelfPosition: e.shelfPosition,
   updatedAt: e.updatedAt,
 });
 
